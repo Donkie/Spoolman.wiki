@@ -13,12 +13,3 @@ Get started with Spoolman by following the installation guide. This page covers 
 Interested in contributing to Spoolman? This page provides guidelines for developers.
 
 [Go to Contribute Page](Contribute)
-
----
-
-### FAQ
-
-Have questions? The FAQ page answers common questions about Spoolman’s features, troubleshooting tips, and more.
-
-[Go to FAQ Page](FAQ)
-
