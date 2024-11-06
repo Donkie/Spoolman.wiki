@@ -4,6 +4,7 @@
 - [Installation](Installation)
   - [Docker Install](Installation#docker-install)
   - [Standalone Install](Installation#standalone-install)
+- [Backup and Restore](Backup-and-Restore)
 - [Contribute](Contribute)
 - [FAQ](Frequently-Asked-Questions)
 
