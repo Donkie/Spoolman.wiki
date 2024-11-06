@@ -1,9 +1,9 @@
 ### Spoolman Wiki
 
-- [Home](Home)
-- [Installation](Installation)
-- [Contribute](Contribute)
-- [FAQ](FAQ)
+- ### [Home](Home)
+- ### [Installation](Installation)
+- ### [Contribute](Contribute)
+- ### [FAQ](FAQ)
 
 ### Additional Resources
 
