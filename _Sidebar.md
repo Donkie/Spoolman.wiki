@@ -5,10 +5,13 @@
   - [Docker Install](Installation#docker-install)
   - [Standalone Install](Installation#standalone-install)
 - [Contribute](Contribute)
-- [FAQ](FAQ)
+- [FAQ](Frequently-Asked-Questions)
 
 ### Additional Resources
 
-- [GitHub Repository](https://github.com/your-username/spoolman)
-- [Issues](https://github.com/your-username/spoolman/issues)
-- [Pull Requests](https://github.com/your-username/spoolman/pulls)
+- [GitHub Repository](https://github.com/Donkie/Spoolman)
+- [Issues](https://github.com/Donkie/Spoolman/issues)
+- [Pull Requests](https://github.com/Donkie/Spoolman/pulls)
+- [Discussions](https://github.com/Donkie/Spoolman/discussions)
+- [API Documentation](https://donkie.github.io/Spoolman/)
+- [Donation ❤️](https://ko-fi.com/donkie)
