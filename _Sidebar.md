@@ -1,9 +1,11 @@
 ### Spoolman Wiki
 
-- ### [Home](Home)
-- ### [Installation](Installation)
-- ### [Contribute](Contribute)
-- ### [FAQ](FAQ)
+- [Home](Home)
+- [Installation](Installation)
+  - [Docker Install](Installation#docker-install)
+  - [Standalone Install](Installation#standalone-install)
+- [Contribute](Contribute)
+- [FAQ](FAQ)
 
 ### Additional Resources
 
