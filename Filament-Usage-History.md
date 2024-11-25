@@ -6,6 +6,8 @@ This is a very simplified instruction how to setup a sample instance of Promethe
 
 It doesn't matter if you've installed Spoolman using the Docker or Standalone method to follow this guide.
 
+---
+
 #### Step 1: Prepare Docker Compose File
 Create a new directory to host your Prometheus and Grafana configuration and data.
 
@@ -66,6 +68,8 @@ Prometheus will be accessible at `http://localhost:9090` and Grafana at `http://
 Set the Spoolman env variable `SPOOLMAN_METRICS_ENABLED=true`. This can be done in the .env file if you use the Standalone install, or in the docker-compose.yml if you use the Docker install.
 
 Restart Spoolman after the change.
+
+---
 
 ### Create a Simple Grafana Panel to Show Data from Prometheus
 
