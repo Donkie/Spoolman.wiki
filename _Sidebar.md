@@ -4,6 +4,8 @@
 - [Installation](Installation)
   - [Docker Install](Installation#docker-install)
   - [Standalone Install](Installation#standalone-install)
+- Extras
+  - [Filament Usage History](Filament-Usage-History)
 - [Backup and Restore](Backup-and-Restore)
 - [Troubleshooting](Troubleshooting)
 - [Contribute](Contribute)
