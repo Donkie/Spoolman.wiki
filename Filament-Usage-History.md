@@ -9,6 +9,8 @@ It doesn't matter if you've installed Spoolman using the Docker or Standalone me
 #### Step 1: Prepare Docker Compose File
 Create a new directory to host your Prometheus and Grafana configuration and data.
 
+Create two new directories in this directory, name them `prometheus-data` and `grafana-data`. Give them read/write access. `sudo chmod 777 prometheus-data grafana-data`
+
 Create a `docker-compose.yml` file with the following content:
 
 ```yaml
