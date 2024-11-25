@@ -62,26 +62,30 @@ Prometheus will be accessible at `http://localhost:9090` and Grafana at `http://
 
 ---
 
+### Configure Spoolman to output metrics
+Set the Spoolman env variable `SPOOLMAN_METRICS_ENABLED=true`. This can be done in the .env file if you use the Standalone install, or in the docker-compose.yml if you use the Docker install.
+
+Restart Spoolman after the change.
+
 ### Create a Simple Grafana Panel to Show Data from Prometheus
 
 1. **Access Grafana**  
    Navigate to `http://localhost:3000` and log in with the default credentials (`admin`/`admin`).
 
 2. **Add Prometheus as a Data Source**  
-   - Go to **Settings** > **Data Sources**.
-   - Click **Add data source** and select **Prometheus**.
-   - Set the URL to `http://prometheus:9090` and click **Save & test**.
+   - Go to **Connections** > **Add new connection**.
+   - Find **Prometheus** in the list and click it.
+   - Click **Add new data source**.
+   - Set the server URL to `http://prometheus:9090` and click **Save & test**. It should give a green box saying it was successful.
 
 3. **Create a New Dashboard**
    - Go to the main menu and select **Dashboards** > **New Dashboard**.
-   - Click **Add a new panel**.
+   - Click **Add visualization**.
 
 4. **Configure the Panel**
    - In the **Query** editor, select the Prometheus data source.
-   - Enter a query to retrieve data. For example:
-     ```
-     rate(http_requests_total[1m])
-     ```
+   - Towards the bottom of the page, click the **Select metric** dropdown, then choose **spoolman_spool_weight_used**.
+   - Click the blue **Run queries** button, some data should now show up in the graph.
    - Adjust visualization settings as needed (e.g., graph, gauge).
 
 5. **Save the Dashboard**
