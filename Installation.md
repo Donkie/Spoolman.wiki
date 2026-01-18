@@ -42,15 +42,14 @@ If a new version of Spoolman has been released, you can update to it by first br
 
 # Standalone Install
 ## First install
-This installation method assumes you are using a Debian-based Linux distribution such as Ubuntu or Raspberry Pi OS. If you are using Arch, or any other distribution, please modify as appropriate.
-
-Make sure your current directory is in your logged in user's home directory. Copy-paste the entire below command and run it on your machine to install the latest release of Spoolman.
+Make sure your current directory is in your logged in user's home directory. Copy-paste the entire below command and run it on your machine to install the latest release of Spoolman. The command requires you to have curl and unzip installed. If not available, they can be easily installed by doing e.g. `apt-get update && apt-get install -y curl unzip` for Debian-based distros.
 ```bash
-sudo apt-get update && \
-sudo apt-get install -y curl jq && \
 mkdir -p ./Spoolman && \
-source_url=$(curl -s https://api.github.com/repos/Donkie/Spoolman/releases/latest | jq -r '.assets[] | select(.name == "spoolman.zip").browser_download_url') && \
-curl -sSL $source_url -o temp.zip && unzip temp.zip -d ./Spoolman && rm temp.zip && \
+curl -s https://api.github.com/repos/Donkie/Spoolman/releases/latest | \
+grep -o 'https://[^"]*spoolman.zip' | \
+xargs curl -sSL -o temp.zip && \
+unzip -o temp.zip -d ./Spoolman && \
+rm temp.zip && \
 cd ./Spoolman && \
 bash ./scripts/install.sh
 ```
