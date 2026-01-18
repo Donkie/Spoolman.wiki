@@ -1,29 +1,26 @@
 Anyone can contribute to Spoolman! Here is some information if you want to contribute.
 
 # Server/Backend (Python)
-The Python backend is built using Python 3.9 standards. It's built on FastAPI for the REST API, and SQLAlchemy to handle the databases.
+The Python backend is built using Python 3.10 standards. It's built on FastAPI for the REST API, and SQLAlchemy to handle the databases.
 
 To setup yourself for Python development, do the following:
 1. Clone this repo
 2. CD into the repo
-3. Install PDM: `pip install --user pdm`
-4. Install Spoolman dependencies: `pdm sync`
+3. Install uv if you haven't already got it. See the [uv installation instructions](https://docs.astral.sh/uv/getting-started/installation/) on their website.
+4. Install Spoolman dependencies: `uv sync`
+5. Basic setup done!
 
-And you should be all setup. Read the Style and Integration Testing sections below as well.
+[Poe the Poet](https://poethepoet.natn.io/index.html) is used to create commands for the python backend. It's entirely optional, but if you install it you can run e.g. `poe run` to start the python backend, or `poe itest` to run integration tests. If you don't have poe, you can look in pyproject.toml to see what those commands would do and then run them yourself.
 
 ### Style
-[Black](https://black.readthedocs.io/en/stable/) and [Ruff](https://docs.astral.sh/ruff/) is used to ensure a consistent style and good code quality. You can install extensions in your editor to make them run automatically.
+[Ruff](https://docs.astral.sh/ruff/) is used to ensure a consistent style, format and good code quality. You can install extensions in your editor to make them run automatically.
 
-[Pre-commit](https://pre-commit.com/) is used to ensure the style is maintained for each commit. You can setup pre-commit by simply running the following in the Spoolman root directory:
-```
-pip install pre-commit
-pre-commit install
-```
+[lefthook](https://lefthook.dev/) can be used to ensure all code (both backend Python and frontend Typescript) that you commit adhere to the standards. It integrates with git and prevents your commit from being made if it breaks the standards. It's optional but recommended since the CI pipeline will fail you otherwise in your pull request. See the installation instructions on [lefthook's website](https://lefthook.dev/installation/index.html). Run `lefthook install` once inside the Spoolman folder to activate the git integration for the repo. You can manually run all checks by doing `lefthook run pre-commit`.
 
 ### Integration Testing
 The entire backend is integration tested using an isolated docker container, with all 4 database types that we support (Postgres, MySQL, SQLite and CockroachDB). These integration tests live in `tests_integration/`. They are designed to "use" the REST API in the same way that a client would, and ensures that everything remains consistent between updates. The databases are created as part of the integration testing, so no external database is needed to run them.
 
-If you have docker installed, you can run the integration tests using `pdm run itest` for all databases, or e.g. `pdm run itest postgres` for a single database.
+If you have docker installed, you can run the integration tests using `poe itest` for all databases, or e.g. `poe itest postgres` for a single database.
 
 
 # Client (Node/React/Typescript)
