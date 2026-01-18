@@ -61,21 +61,22 @@ Updating a standalone-installed Spoolman is quite simple. If you use the default
 
 Copy-paste the entire below commands and run it on your machine to update Spoolman to the latest version. The command assumes your existing Spoolman folder is named `Spoolman` and is located in your current directory.
 ```bash
-# Stop and disable the old Spoolman service
-sudo systemctl stop Spoolman
-sudo systemctl disable Spoolman
-systemctl --user stop Spoolman
-systemctl --user disable Spoolman
-
-# Download and install the new version
+sudo systemctl stop Spoolman || true && \
+sudo systemctl disable Spoolman || true && \
+systemctl --user stop Spoolman || true && \
+systemctl --user disable Spoolman || true && \
 mv Spoolman Spoolman_old && \
 mkdir -p ./Spoolman && \
-source_url=$(curl -s https://api.github.com/repos/Donkie/Spoolman/releases/latest | jq -r '.assets[] | select(.name == "spoolman.zip").browser_download_url') && \
-curl -sSL $source_url -o temp.zip && unzip temp.zip -d ./Spoolman && rm temp.zip && \
+curl -s https://api.github.com/repos/Donkie/Spoolman/releases/latest | \
+grep -o 'https://[^"]*spoolman.zip' | \
+xargs curl -sSL -o temp.zip && \
+unzip -o temp.zip -d ./Spoolman && \
+rm temp.zip && \
 cp Spoolman_old/.env Spoolman/.env && \
 cd ./Spoolman && \
 bash ./scripts/install.sh && \
-rm -rf ../Spoolman_old
+cd .. && \
+rm -rf Spoolman_old
 ```
 
 # Install from source
