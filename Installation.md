@@ -18,7 +18,7 @@ Here is a sample docker-compose config to get you started. Create a folder calle
 version: '3.8'
 services:
   spoolman:
-    image: ghcr.io/donkie/spoolman:latest
+    image: ghcr.io/donkie/spoolman:latest # Also available at donkieyo/spoolman:latest
     restart: unless-stopped
     volumes:
       # Mount the host machine's ./data directory into the container's /home/app/.local/share/spoolman directory
