@@ -1,6 +1,6 @@
 Spoolman can be installed in two ways, either using [Docker](#docker-install) or [Standalone](#standalone-install) on your machine.
 * The Docker method can be used on any OS which supports Docker.
-* The standalone method requires a Debian (e.g. Ubuntu, Raspberry Pi OS) or Arch-based Linux distribution.
+* The standalone method requires a Linux OS.
   * If you know what you're doing you can also install it standalone for any OS such as Windows, but there are no provided scripts for automated installation, follow the "Install from Source" instructions below.
 
 Docker is the recommended installation method since it is more reliable and portable.
