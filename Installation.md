@@ -31,7 +31,10 @@ services:
     environment:
       - TZ=Europe/Stockholm # Optional, defaults to UTC
 ```
-Once you have it up and running, you can access the web UI by browsing to `http://server.ip:7912`. *Make sure that the data folder you created now contains a `spoolman.db` file*. If you cannot find this file in your machine, then **your data will be lost** every time you update Spoolman.
+Once you have it up and running, you can access the web UI by browsing to `http://server.ip:7912`.
+
+> [!IMPORTANT]
+> Make sure that the data folder you created now contains a `spoolman.db` file. If you cannot find this file in your machine, then **your data will be lost** every time you update Spoolman.
 
 Type `docker compose logs` in the terminal to see the server logs.
 
