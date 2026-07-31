@@ -12,6 +12,14 @@ Install Spoolman by following the installation guide. This page covers all steps
 
 ---
 
+### Security
+
+Spoolman has no authentication, so the network it sits on is what protects your data. This page explains what that means in practice, what Spoolman blocks on its own, and how to configure `SPOOLMAN_CORS_ORIGIN` and `SPOOLMAN_ALLOWED_HOSTS`.
+
+[Go to Security Page](Security)
+
+---
+
 ### Contribute
 
 Interested in contributing to Spoolman? This page provides guidelines for developers.

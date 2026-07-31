@@ -4,6 +4,9 @@
 - [Installation](Installation)
   - [Docker Install](Installation#docker-install)
   - [Standalone Install](Installation#standalone-install)
+- [Security](Security)
+  - [SPOOLMAN_CORS_ORIGIN](Security#spoolman_cors_origin)
+  - [SPOOLMAN_ALLOWED_HOSTS](Security#spoolman_allowed_hosts)
 - Extras
   - [Automatic Filament Usage Tracking](Automatic-Filament-Usage-Tracking)
   - [Filament Usage History](Filament-Usage-History)

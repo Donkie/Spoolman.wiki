@@ -40,6 +40,8 @@ Type `docker compose logs` in the terminal to see the server logs.
 
 If you want to modify things like database connection, add environment variables to the `environment:` section of the `docker-compose.yml` like shown in the sample above and then restart the service: `docker compose restart`. See the `.env.example` file for a list of all environment variables you can use.
 
+Spoolman has no authentication, so if it will be reachable from outside your own network, read the [Security](Security) page before you expose it.
+
 ## Updating
 If a new version of Spoolman has been released, you can update to it by first browsing to the directory where you have the `docker-compose.yml` file and then running `docker compose pull && docker compose up -d`.
 
