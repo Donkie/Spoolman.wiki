@@ -38,7 +38,7 @@ Once you have it up and running, you can access the web UI by browsing to `http:
 
 Type `docker compose logs` in the terminal to see the server logs.
 
-If you want to modify things like database connection, add environment variables to the `environment:` section of the `docker-compose.yml` like shown in the sample above and then restart the service: `docker compose restart`. See the `.env.example` file for a list of all environment variables you can use.
+If you want to modify things like the database connection, the data directory or the log level, add environment variables to the `environment:` section of the `docker-compose.yml` like shown in the sample above, then run `docker compose up -d` to apply them. Note that a plain `docker compose restart` reuses the old container and will not pick up the change. See the [Configuration](Configuration) page for every available setting.
 
 Spoolman has no authentication, so if it will be reachable from outside your own network, read the [Security](Security) page before you expose it.
 
@@ -59,7 +59,7 @@ cd ./Spoolman && \
 bash ./scripts/install.sh
 ```
 
-If you want to modify things like database connection, edit the `.env` file in the `Spoolman` folder and restart the service.
+The installer creates a `.env` file in the `Spoolman` folder, which holds all of Spoolman's settings. If you want to modify things like the database connection, the port it listens on or the log level, edit that file and restart the service with `sudo systemctl restart Spoolman`. See the [Configuration](Configuration) page for every available setting and for how the service is put together.
 
 ## Updating
 Updating a standalone-installed Spoolman is quite simple. If you use the default database type, SQLite, it is stored outside of the installation folder (in `~/.local/share/spoolman`), so you will not lose any data by moving to a new installation folder.

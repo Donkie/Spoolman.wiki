@@ -12,6 +12,14 @@ Install Spoolman by following the installation guide. This page covers all steps
 
 ---
 
+### Configuration
+
+Spoolman runs fine with no configuration at all, but you can point it at another database, move where its files are stored, change the port, or turn on metrics. This page covers where the settings go — environment variables in Docker, the `.env` file in a standalone install — and lists every one of them with its default.
+
+[Go to Configuration Page](Configuration)
+
+---
+
 ### Security
 
 Spoolman has no authentication, so the network it sits on is what protects your data. This page explains what that means in practice, what Spoolman blocks on its own, and how to configure `SPOOLMAN_CORS_ORIGIN` and `SPOOLMAN_ALLOWED_HOSTS`.
