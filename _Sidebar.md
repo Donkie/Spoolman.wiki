@@ -13,6 +13,7 @@
 - Extras
   - [Automatic Filament Usage Tracking](Automatic-Filament-Usage-Tracking)
   - [Filament Usage History](Filament-Usage-History)
+  - [Tag scanners](Tag-scanners)
 - [Backup and Restore](Backup-and-Restore)
 - [Troubleshooting](Troubleshooting)
 - [Contribute](Contribute)
