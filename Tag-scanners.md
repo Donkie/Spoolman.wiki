@@ -1,14 +1,3 @@
-<!--
-  The diagram below is generated. Edit tag-scan-flow.d2 in this repository and
-  re-render it, never the SVG by hand:
-
-      d2 --theme 0 --pad 20 tag-scan-flow.d2 tag-scan-flow.svg
-
-  That .d2 file's own header records the layout choices and the two d2 traps that
-  shaped them. Keep the SVG next to this page: the image is referenced
-  page-relative, which is how the wiki serves its own assets.
--->
-
 # Tag scanners
 
 Spoolman can identify a spool from an NFC or RFID tag stuck to it. Tap the tag on a reader by your
@@ -37,19 +26,15 @@ What it does *not* do yet is read a tag's *contents*. Tapping a new Prusament wi
 vendor, filament and spool for you with the right material and colour. That needs a decoder for each
 tag format and is planned for the future.
 
-## How it fits together
+## How it works
 
 **Spoolman never talks to reader hardware. The reader talks to Spoolman.**
 
-This is key: Spoolman usually runs in Docker on a NAS or somewhere on your network, while the tag
-gets tapped at the printer. Spoolman doesn't reach out to USB devices—instead, a reader reports
-what it read by making **one HTTP POST**:
+A reader reports what it read by making **one HTTP POST**:
 
 ![A tag is tapped on a reader. The reader POSTs the UID to Spoolman, which answers with the matching spool id and broadcasts the scan to any paired browser.](tag-scan-flow.svg)
 
-A "tag scanner" is anything that can make an HTTP request. No pairing handshake, no device
-registration, no library to install, no inbound port on the reader. A brand new device works on
-its first tap.
+A "tag scanner" is anything that can make an HTTP request. This is to simplify the workflow and make it work with any hardware.
 
 The dashed arrow is the reply to that POST, and it is optional: Spoolman hands the reader the
 matching spool id, which is handy for lighting an LED, but a device is free to ignore it entirely.
@@ -91,7 +76,7 @@ at a real instance with `--url http://spoolman.local:7912`.
 
 ## Linking a tag to a spool
 
-Open a spool in the library, find the **Tags** section in its inspector, and click **Add tag**. The
+Open a spool in the library, find the **Tags** section in the details, and click **Add tag**. The
 dialog has three ways to provide the UID. Pick whichever works for you:
 
 1. **Tap it on a reader.** While the dialog is open it listens for scans, so tapping the tag on your
@@ -106,7 +91,7 @@ If the tag already belongs to another spool, the dialog says so and offers **Mov
 identifies one spool at a time; this is how you retag a reused spool.
 
 To remove a link, use **Unlink** in the Tags section. Nothing is written to the tag itself, so you
-can link it again — to this spool or a different one — whenever you like. Deleting a spool unlinks
+can link it again - to this spool or a different one - whenever you like. Deleting a spool unlinks
 its tags automatically.
 
 ### Which tags can I use?
@@ -170,7 +155,7 @@ of the phone.
 This only appears when the browser can actually do it. The requirements are strict and come from the
 browser, not from Spoolman:
 
-- **Chrome on Android.** Web NFC does not exist on iOS, on desktop, or in Firefox.
+- **Chrome on Android.** Web NFC does not exist on iOS nor on desktop.
 - **A secure context — HTTPS, or `localhost`.** Reaching Spoolman at `http://192.168.1.50:7912`
   will not work, and there is no exemption for private addresses. If you already reach Spoolman
   through a reverse proxy with a certificate, you have this for free.
