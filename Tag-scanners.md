@@ -433,6 +433,7 @@ still work the same way. The tag endpoints just give them a shorter path if they
 | [FilaMan](https://github.com/ManuelW77/Filaman) | ESP32 + PN532 + load cell | Writes `sm_id` into the tag, then filters the full spool list client-side. Keying on the UID removes the need to write to the tag. |
 | [OpenSpool](https://github.com/spuder/OpenSpool) | ESP32 + PN532, ESPHome, talks to Bambu printers over MQTT | One extra `http_request.post` alongside the MQTT publish is enough to tell Spoolman too. |
 | [SpoolCompanion](https://github.com/V-aruu/SpoolCompanion) | Android app | Picks a spool and writes its identifiers to a tag, for use with nfc2klipper. |
+| [SpoolmanScale](https://github.com/Niko11111/SpoolmanScale) | ESP32 + PN532 + load cell | Uses the tag endpoints directly: scan relay, link and unlink, reader pairing. Reads `matched_spool_id` off the scan response and patches the weighed spool itself. |
 
 If you maintain one of these, the endpoint to use is [`POST /api/v1/tag/scan`](#the-device-contract).
 It does the lookup and drives the browser in a single request.
