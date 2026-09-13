@@ -1,8 +1,8 @@
 # Tag scanners
 
-Spoolman can identify a spool from an NFC or RFID tag stuck to it. Tap the tag on a reader by your
-printer and Spoolman knows which spool it is. Your browser can jump straight to it, and any other
-software you run can ask "which spool is this?" and get an answer.
+Spoolman can identify a spool or a filament from an NFC or RFID tag stuck to it. Tap the tag on a
+reader by your printer and Spoolman knows which one it is. Your browser can jump straight to it,
+and any other software you run can ask "which spool is this?" and get an answer.
 
 This page covers what the feature does, how to set it up, how to build a reader, and how to wire it
 into other software.
@@ -13,9 +13,10 @@ into other software.
 
 ## What it does
 
-- **Link physical tags to spools.** A spool can carry several tags, and a tag identifies exactly one
-  spool. Nothing is written to the tag, Spoolman only reads its UID.
-- **Look a spool up by tag,** from the UI or from any program: `GET /api/v1/spool?tag=<uid>`.
+- **Link physical tags to spools or filaments.** A spool or filament can carry several tags, and a
+  tag identifies exactly one of them. Nothing is written to the tag, Spoolman only reads its UID.
+- **Look it up by tag,** from the UI or from any program: `GET /api/v1/spool?tag=<uid>` or
+  `GET /api/v1/filament?tag=<uid>`.
 - **Tap a tag anywhere, act on it anywhere else.** A reader at the printer can drive the browser on
   your desk, or a wall tablet, or nothing at all.
 - **Works with tags Spoolman cannot read the contents of.** Identification keys on the tag's
@@ -32,12 +33,13 @@ tag format and is planned for the future.
 
 A reader reports what it read by making **one HTTP POST**:
 
-![A tag is tapped on a reader. The reader POSTs the UID to Spoolman, which answers with the matching spool id and broadcasts the scan to any paired browser.](tag-scan-flow.svg)
+![A tag is tapped on a reader. The reader POSTs the UID to Spoolman, which answers with the matching spool or filament id and broadcasts the scan to any paired browser.](tag-scan-flow.svg)
 
 A "tag scanner" is anything that can make an HTTP request. This is to simplify the workflow and make it work with any hardware.
 
 The dashed arrow is the reply to that POST, and it is optional: Spoolman hands the reader the
-matching spool id, which is handy for lighting an LED, but a device is free to ignore it entirely.
+matching spool or filament id, which is handy for lighting an LED, but a device is free to ignore
+it entirely.
 
 ---
 
@@ -54,11 +56,11 @@ curl -X POST http://localhost:7912/api/v1/tag/scan \
 Spoolman answers with the match:
 
 ```json
-{"uid":"04A2B3C4D5E6F7","reader_id":"desk","name":"Desk reader","matched_spool_id":null}
+{"uid":"04A2B3C4D5E6F7","reader_id":"desk","name":"Desk reader","matched_spool_id":null,"matched_filament_id":null}
 ```
 
-`matched_spool_id` is `null` because nothing is linked to that tag yet. Link it (below), run the
-same command again, and you get the spool back. Any browser you have paired will open it.
+Both matches are `null` because nothing is linked to that tag yet. Link it (below), run the same
+command again, and you get the spool or filament back. Any browser you have paired will open it.
 
 If you have the Spoolman source checked out, there's also a small interactive fake reader to avoid
 retyping curl lines:
@@ -74,10 +76,10 @@ at a real instance with `--url http://spoolman.local:7912`.
 
 ---
 
-## Linking a tag to a spool
+## Linking a tag to a spool or filament
 
-Open a spool in the library, find the **Tags** section in the details, and click **Add tag**. The
-dialog has three ways to provide the UID. Pick whichever works for you:
+Open a spool or a filament in the library, find the **Tags** section in the details, and click
+**Add tag**. The dialog has three ways to provide the UID. Pick whichever works for you:
 
 1. **Tap it on a reader.** While the dialog is open it listens for scans, so tapping the tag on your
    reader fills the field in. The dialog says which reader it is waiting for.
@@ -87,12 +89,22 @@ dialog has three ways to provide the UID. Pick whichever works for you:
    and `04a2b3c4` are all the same tag. Spoolman normalises everything to uppercase hex with no
    separators, so it does not matter which shape your reader reports.
 
-If the tag already belongs to another spool, the dialog says so and offers **Move it here**. A tag
-identifies one spool at a time; this is how you retag a reused spool.
+If the tag already belongs to another spool or filament, the dialog says so and offers **Move it
+here**. A tag identifies one thing at a time; this is how you retag a reused spool.
 
 To remove a link, use **Unlink** in the Tags section. Nothing is written to the tag itself, so you
-can link it again - to this spool or a different one - whenever you like. Deleting a spool unlinks
-its tags automatically.
+can link it again - here or somewhere else - whenever you like. Deleting a spool or filament
+unlinks its tags automatically.
+
+### Spool or filament?
+
+Link a tag to a **spool** when it sits on that one roll. Link it to a **filament** when it stands
+for the product rather than a particular roll, such as a swatch or a shelf label for a filament you
+keep several spools of.
+
+The two don't find each other. A tag on a filament doesn't identify any of its spools, and a tag on
+a spool doesn't identify its filament: `GET /api/v1/filament?tag=` only matches tags linked to the
+filament itself, and `GET /api/v1/spool?tag=` only tags linked to a spool.
 
 ### Which tags can I use?
 
@@ -115,10 +127,11 @@ Since identification is just the UID, a locked vendor tag works just as well as 
 **Settings → Tag Scanning** holds the per-browser options. These are stored in the browser, not on
 the server, so every device you open Spoolman on chooses for itself.
 
-**Auto-navigate** — *"Automatically navigate in this web browser to a spool that gets read by a tag
-reader."* Off by default. Turn it on and a tap opens that spool in this browser. It only navigates
-on a match and stays quiet while you have a dialog open or are typing, so a tap in the next room
-won't interrupt your work.
+**Auto-navigate** — *"Automatically navigate in this web browser to a spool or filament that gets
+read by a tag reader."* Off by default. Turn it on and a tap opens that spool or filament in this
+browser, with a notice saying what it opened. It only navigates on a match and stays quiet while
+you're in Settings, have a dialog open or are typing, so a tap in the next room won't interrupt
+your work.
 
 **Tag Reader** — which reader this browser listens to. By default it listens to all of them, which is
 right if you only have one. To bind this browser to one specific reader:
@@ -245,8 +258,9 @@ Notes:
 #### Adding a status LED
 
 Reading the response tells you if a tag is known. That's the difference between a device people
-trust and one people tap repeatedly. Spoolman always returns `matched_spool_id`: a number if the
-tag is linked, or `null` if not. A simple substring check on the response body is enough:
+trust and one people tap repeatedly. Spoolman always returns `matched_spool_id` and
+`matched_filament_id`: each is a number if the tag is linked to that kind, or `null` if not. A
+simple substring check on the response body is enough:
 
 ```yaml
 output:
@@ -275,7 +289,9 @@ pn532_i2c:
           on_response:
             then:
               - lambda: |-
-                  bool known = body.find("\"matched_spool_id\":null") == std::string::npos;
+                  bool known = response->status_code == 200 &&
+                               (body.find("\"matched_spool_id\":null") == std::string::npos ||
+                                body.find("\"matched_filament_id\":null") == std::string::npos);
                   ESP_LOGD("spoolman", "status=%d known=%d", response->status_code, known);
                   if (known) {
                     id(led).turn_on().perform();
@@ -421,6 +437,10 @@ the UID to Spoolman, read `matched_spool_id`, POST that to Moonraker's `/server/
 Since Spoolman does the lookup, the tag doesn't need to store a spool id. This is why it works
 with vendor tags you can't write to.
 
+A tag linked to a filament answers with `matched_filament_id` and a `null` `matched_spool_id`, so
+this script leaves the active spool alone for it. Moonraker tracks a spool, and a filament has no
+single spool to pick.
+
 ### Existing projects
 
 Several community projects already read tags and talk to Spoolman. Most of them predate this feature
@@ -463,7 +483,7 @@ endpoint reference including request/response formats, status codes, and all par
 ## Things to know
 
 **Scans are never stored.** A scan is broadcast and then gone. No scan history, no record of which
-reader saw which tag when. Only the tag-to-spool link is stored.
+reader saw which tag when. Only the link between a tag and its spool or filament is stored.
 
 **Repeated scans are de-duplicated.** Readers re-read a tag sitting on them, so the same UID from
 the same reader within 3 seconds is broadcast once. Every POST still gets an answer, so the device
@@ -496,6 +516,6 @@ and passed to listeners unchanged, but Spoolman doesn't decode them or write to 
 | **A tap does nothing in the browser** | Auto-navigate is off by default (Settings → Tag Scanning). It also only works on known tags and stays quiet while a dialog is open or you're typing. |
 | **The wrong browser jumps to the spool** | Every browser listens to all readers until you pair it. Use **Pair by tapping** for selective ones. |
 | **`400` "not a valid tag UID"** | The UID has non-hex characters. Some readers send decimal or an NDEF text record instead of the UID. Send the hardware UID. |
-| **The reader gets `200` but the tag is never found** | The UID sent isn't the one that was linked. Usually means two sources report different identifiers for the same tag (Home Assistant companion app ID vs. hardware UID). Look it up with `GET /api/v1/spool?tag=<uid>` to see which one Spoolman knows. |
+| **The reader gets `200` but the tag is never found** | The UID sent isn't the one that was linked. Usually means two sources report different identifiers for the same tag (Home Assistant companion app ID vs. hardware UID). Look it up with `GET /api/v1/spool?tag=<uid>` or `GET /api/v1/filament?tag=<uid>` to see which one Spoolman knows. |
 | **Prusament tags are not detected at all** | A PN532 or RC522 can't read ISO15693/NFC-V tags. You need a PN5180. |
 | **Tags read on the bench but not in the printer** | Metal detunes the antenna. Move the reader away from the frame and motors. |

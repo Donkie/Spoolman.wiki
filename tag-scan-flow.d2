@@ -143,7 +143,7 @@ spoolman: Spoolman Server {
     stroke: "#15803d"
     font-color: "#14532d"
   }
-  sub: "which spool has this tag UID?" {
+  sub: "which spool or filament has this tag UID?" {
     class: sub
     style.font-color: "#166534"
   }
@@ -170,7 +170,7 @@ reader -> spoolman: "POST /api/v1/tag/scan" {
   class: call
 }
 
-spoolman -> reader: "matched_spool_id" {
+spoolman -> reader: "matched_spool_id / matched_filament_id" {
   class: reply
 }
 
